@@ -7,7 +7,7 @@
 <title>Photobooth Studio</title>
 <link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <script src="app.js" defer></script></head><body><main>
-<h1>📸 Photobooth Studio</h1>
+<div class="top"><h1>📸 Photobooth Studio</h1><div class="hb"><button class="ic sm" id="hst" title="Riwayat">🕑</button><button class="ic sm" id="thm" title="Tema terang/gelap">🌓</button><button class="ic sm" id="kio" title="Mode kiosk">🖥️</button><button class="ic sm" id="lng" title="Bahasa / Language">EN</button></div></div>
 <section id="cam">
   <div class="stage"><video id="vid" playsinline muted hidden></video><canvas id="live" width="400" height="320"></canvas>
     <div id="cd"></div><div id="fl"></div><div id="prog" hidden></div>
@@ -15,21 +15,30 @@
   <div class="row"><div class="sp"><button class="ic" id="flip" title="Ganti kamera">🔄</button><button class="ic" id="mir" title="Cermin">🪞</button></div>
     <button id="shut" title="Ambil foto"></button>
     <div class="sp"><label class="ic up" title="Unggah foto">🖼️<input id="up" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></label><button class="ic" id="tm" title="Timer">⏱️</button></div></div>
+  <div class="cfg">
+  <div class="row"><button class="pill" id="vc">🎤 Suara “cheese”</button></div>
   <div class="lbl">Layout</div><div class="row scroll m0" id="lay"></div>
   <div class="lbl">Timer</div><div class="row scroll m0" id="tmr"></div>
   <div class="lbl">Efek</div><div class="row scroll m0" id="fxc"></div>
   <div class="lbl">Intensitas efek</div><input class="int" type="range" min="10" max="100" value="100">
+  <div class="lbl">Penyesuaian</div><div class="adjbox"></div>
+  <div class="lbl">Efek wajah (Chrome Android)</div><div class="row scroll m0" id="acc"></div>
+  </div>
 </section>
 <section id="res" hidden>
   <canvas id="out"></canvas>
+  <div class="lbl">Format hasil</div><div class="row scroll m0" id="fmtc"></div><div class="lbl">Rasio foto</div><div class="row scroll m0" id="arc"></div>
   <div class="lbl">Tema</div><div class="row scroll m0" id="thc"></div>
   <div class="row"><span class="mut">Warna custom</span><input type="color" id="c1" value="#ffd9e8"><input type="color" id="c2" value="#ffaccb"><input type="color" id="c3" value="#222222"></div>
-  <div class="lbl">Efek</div><div class="row scroll m0" id="fxr"></div>
+  <div class="lbl">Efek</div><button class="pill" id="scp">Efek: semua foto</button><div class="row scroll m0" id="fxr"></div>
   <div class="lbl">Intensitas efek</div><input class="int" type="range" min="10" max="100" value="100">
+  <div class="lbl">Penyesuaian</div><div class="adjbox"></div>
   <div class="lbl">Stiker</div><div class="row scroll m0" id="stk"></div>
   <div class="row"><button class="pill" id="edt">✋ Edit: mati</button><button class="pill" id="sp">＋</button><button class="pill" id="sm">－</button><button class="pill" id="sd">🗑</button></div>
   <div class="lbl">Teks</div><input id="cap" maxlength="26" value="Photobooth" placeholder="Tulis caption" autocomplete="off">
   <div class="row"><select id="fnt"><option value="serif">Serif</option><option value="script">Script</option><option value="mono">Mono</option><option value="bold">Bold</option><option value="sans">Sans</option></select>
   <label class="mut"><input type="checkbox" id="dt" checked> Tampilkan tanggal</label></div>
+  <div class="row scroll"><button class="pill" id="rtk">📷 Foto ulang</button><label class="pill">🧩 Frame PNG<input id="ovl" type="file" accept="image/png,image/webp" hidden></label><button class="pill" id="ovx">✕ Frame</button><button class="pill" id="prt">🖨️ Cetak</button></div>
+  <div class="row"><button class="btn" id="gifb">🎞️ Buat GIF</button><button class="btn" id="gsv" hidden>⬇ Simpan GIF</button></div><img id="gp" hidden alt="GIF hasil"><div class="row"><button class="btn" id="vidb">🎬 Rekam video</button><button class="btn" id="vsv" hidden>⬇ Simpan video</button></div><video id="vp" controls playsinline loop hidden></video>
   <div class="row"><button class="btn" id="again">↺ Ulangi</button><button class="btn p" id="save">⬇ Simpan / Bagikan</button></div>
-</section></main><div id="toast"></div></body></html>
+</section><section id="his" hidden><div class="lbl">Riwayat (tersimpan di perangkatmu)</div><div class="grid" id="hg"></div><div class="row"><button class="btn" id="hcl">Hapus semua</button><button class="btn p" id="hbk">Kembali</button></div></section></main><div id="toast"></div></body></html>
