@@ -6,9 +6,9 @@ Aplikasi photobooth web (HTML/CSS/JS murni, tanpa dependensi, tanpa server). Sem
 
 ## Fitur
 - Kamera live, kamera depan/belakang, cermin, timer, suara hitung mundur, **perintah suara “cheese”**
-- 6 layout, 19 efek + intensitas, **penyesuaian** (terang, kontras, saturasi, grain, vignette, haluskan kulit)
-- 11 tema + custom, **frame PNG sendiri**, font caption, stiker emoji (geser/ukuran)
-- **Efek per foto**, **foto ulang per frame**, efek wajah (butuh `FaceDetector`, umumnya Chrome Android)
+- 6 layout, 39 efek + intensitas, **penyesuaian** (terang, kontras, saturasi, grain, vignette, haluskan kulit)
+- 30 tema + custom (dengan pola latar), **frame PNG sendiri**, font caption, stiker emoji (geser/ukuran)
+- **Efek per foto**, **foto ulang per frame**, efek wajah **berbasis AI** (deteksi wajah + titik mata, jalan di semua browser modern; model dimuat hanya saat dipakai), prompt pose acak saat hitung mundur
 - **Format hasil:** Auto, Story 9:16, Kotak 1:1, Cetak 2×6 / 4×6 (+ tombol cetak) dan rasio foto 5:4 / 1:1 / 4:5
 - GIF boomerang, rekam video, **riwayat lokal** (IndexedDB, 20 terakhir)
 - **Mode kiosk** (layar penuh, tombol besar, auto-reset 45 dtk), tema terang/gelap manual, ID/EN (sebagian UI), aksesibilitas dasar
@@ -25,3 +25,8 @@ Aplikasi photobooth web (HTML/CSS/JS murni, tanpa dependensi, tanpa server). Sem
 - **Perintah suara:** di Chrome, audio diproses server penyedia browser (bukan oleh aplikasi ini); fitur opsional dan mati secara default
 - GitHub Pages tidak bisa mengatur HTTP header → pakai Cloudflare Pages/Netlify (`_headers` tersedia)
 - Ganti `<NAMA KAMU>` di `LICENSE`
+
+## Komponen pihak ketiga (AI wajah)
+- `vendor/face-api.js` + `vendor/models/` = [@vladmandic/face-api](https://github.com/vladmandic/face-api) (lisensi MIT, lihat `vendor/LICENSE-face-api.txt`): model *Tiny Face Detector* dan *Face Landmark 68 Tiny*.
+- Semua file disajikan dari domain sendiri (tanpa CDN), diproses di perangkat, dan hanya dimuat saat tombol efek wajah ditekan.
+- Perbarui dengan `npm pack @vladmandic/face-api`, lalu salin ulang `dist/face-api.js` dan `model/`.
