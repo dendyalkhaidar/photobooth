@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff3d86">
+<title>Photobooth Studio</title>
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="app.js" defer></script></head><body><main>
+<h1>📸 Photobooth Studio</h1>
+<section id="cam">
+  <div class="stage"><video id="vid" playsinline muted hidden></video><canvas id="live" width="400" height="320"></canvas>
+    <div id="cd"></div><div id="fl"></div><div id="prog" hidden></div>
+    <div id="err" hidden><b>Kamera tidak bisa diakses</b>Izinkan akses kamera, atau buka halaman ini langsung di browser. Kamu tetap bisa unggah foto.</div></div>
+  <div class="row"><div class="sp"><button class="ic" id="flip" title="Ganti kamera">🔄</button><button class="ic" id="mir" title="Cermin">🪞</button></div>
+    <button id="shut" title="Ambil foto"></button>
+    <div class="sp"><label class="ic up" title="Unggah foto">🖼️<input id="up" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></label><button class="ic" id="tm" title="Timer">⏱️</button></div></div>
+  <div class="lbl">Layout</div><div class="row scroll m0" id="lay"></div>
+  <div class="lbl">Timer</div><div class="row scroll m0" id="tmr"></div>
+  <div class="lbl">Efek</div><div class="row scroll m0" id="fxc"></div>
+  <div class="lbl">Intensitas efek</div><input class="int" type="range" min="10" max="100" value="100">
+</section>
+<section id="res" hidden>
+  <canvas id="out"></canvas>
+  <div class="lbl">Tema</div><div class="row scroll m0" id="thc"></div>
+  <div class="row"><span class="mut">Warna custom</span><input type="color" id="c1" value="#ffd9e8"><input type="color" id="c2" value="#ffaccb"><input type="color" id="c3" value="#222222"></div>
+  <div class="lbl">Efek</div><div class="row scroll m0" id="fxr"></div>
+  <div class="lbl">Intensitas efek</div><input class="int" type="range" min="10" max="100" value="100">
+  <div class="lbl">Stiker</div><div class="row scroll m0" id="stk"></div>
+  <div class="row"><button class="pill" id="edt">✋ Edit: mati</button><button class="pill" id="sp">＋</button><button class="pill" id="sm">－</button><button class="pill" id="sd">🗑</button></div>
+  <div class="lbl">Teks</div><input id="cap" maxlength="26" value="Photobooth" placeholder="Tulis caption" autocomplete="off">
+  <div class="row"><select id="fnt"><option value="serif">Serif</option><option value="script">Script</option><option value="mono">Mono</option><option value="bold">Bold</option><option value="sans">Sans</option></select>
+  <label class="mut"><input type="checkbox" id="dt" checked> Tampilkan tanggal</label></div>
+  <div class="row"><button class="btn" id="again">↺ Ulangi</button><button class="btn p" id="save">⬇ Simpan / Bagikan</button></div>
+</section></main><div id="toast"></div></body></html>
