@@ -5,6 +5,7 @@ Aplikasi photobooth web (HTML/CSS/JS murni, tanpa dependensi, tanpa server). Sem
 **Demo:** `https://<username>.github.io/<repo>/` · **Screenshot:** taruh di `docs/screenshot.png` lalu tampilkan di sini.
 
 ## Fitur
+- **Tema poster**: judul besar di header, ledakan komik, kartu stiker, pita footer bergerigi, tape, kilau foil, foto miring berbingkai putih (26 tema). Desain generik, tidak memakai logo/karakter berhak cipta
 - **Paket genre** (Superhero komik, Sci-Fi, Western, Horor, Fantasi, Anime, Arcade, dll.): efek + frame sekali tap. Gaya generik; tidak memakai nama, logo, atau karakter berhak cipta
 - Kamera live, kamera depan/belakang, cermin, timer, suara hitung mundur, **perintah suara “cheese”**
 - 6 layout, 56 efek + intensitas, **penyesuaian** (terang, kontras, saturasi, grain, vignette, haluskan kulit)
