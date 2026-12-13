@@ -5,9 +5,10 @@ Aplikasi photobooth web (HTML/CSS/JS murni, tanpa dependensi, tanpa server). Sem
 **Demo:** `https://<username>.github.io/<repo>/` · **Screenshot:** taruh di `docs/screenshot.png` lalu tampilkan di sini.
 
 ## Fitur
+- **Paket genre** (Superhero komik, Sci-Fi, Western, Horor, Fantasi, Anime, Arcade, dll.): efek + frame sekali tap. Gaya generik; tidak memakai nama, logo, atau karakter berhak cipta
 - Kamera live, kamera depan/belakang, cermin, timer, suara hitung mundur, **perintah suara “cheese”**
-- 6 layout, 39 efek + intensitas, **penyesuaian** (terang, kontras, saturasi, grain, vignette, haluskan kulit)
-- 30 tema + custom (dengan pola latar), **frame PNG sendiri**, font caption, stiker emoji (geser/ukuran)
+- 6 layout, 56 efek + intensitas, **penyesuaian** (terang, kontras, saturasi, grain, vignette, haluskan kulit)
+- 46 tema + custom (dengan pola latar), **frame PNG sendiri**, font caption, stiker emoji (geser/ukuran)
 - **Efek per foto**, **foto ulang per frame**, efek wajah **berbasis AI** (deteksi wajah + titik mata, jalan di semua browser modern; model dimuat hanya saat dipakai), prompt pose acak saat hitung mundur
 - **Format hasil:** Auto, Story 9:16, Kotak 1:1, Cetak 2×6 / 4×6 (+ tombol cetak) dan rasio foto 5:4 / 1:1 / 4:5
 - GIF boomerang, rekam video, **riwayat lokal** (IndexedDB, 20 terakhir)

@@ -40,6 +40,23 @@ const FX=[
 {id:'halftone',n:'Halftone',c:'#fff,#e63946',sp:'ht'},
 {id:'mirror',n:'Cermin',c:'#9bd,#fd9',sp:'mi'},
 {id:'quad',n:'Pop Art 4x',c:'#ff595e,#1982c4',sp:'qd'},
+{id:'hero',n:'Komik Hero',c:'#e63946,#1d3fbb',sp:'hr'},
+{id:'anime',n:'Anime',c:'#ffb3d9,#7fd6ff',sp:'an'},
+{id:'arcade',n:'Arcade 8-bit',c:'#ff5252,#4fc3f7',sp:'ar'},
+{id:'cosmic',n:'Kosmik',c:'#5b2a86,#ff4fd8',fn:(r,g,b)=>{const v=lum(r,g,b);o[0]=r*.55+v*.5+32;o[1]=g*.38+v*.2;o[2]=b*.8+v*.6+62}},
+{id:'radio',n:'Radioaktif',c:'#1b5e20,#b6ff3b',fn:(r,g,b)=>{o[0]=r*.5;o[1]=g*1.1+30;o[2]=b*.45}},
+{id:'armor',n:'Baja Merah-Emas',c:'#7a0f14,#ffd24a',fn:(r,g,b)=>{const t=lum(r,g,b)/255;o[0]=60+195*t;o[1]=8+190*t*t;o[2]=10+50*t*t*t}},
+{id:'frost',n:'Es Beku',c:'#d8f6ff,#2a8bd6',fn:(r,g,b)=>{o[0]=r*.7+30;o[1]=g*.9+40;o[2]=b*1.1+72}},
+{id:'spy',n:'Mata-Mata',c:'#33423d,#0f1a17',vig:1,fn:(r,g,b)=>{sat(r,g,b,.5);o[0]=o[0]*.78-6;o[1]=o[1]*.92;o[2]=o[2]*.86}},
+{id:'code',n:'Kode Hijau',c:'#001a05,#00ff66',fn:(r,g,b)=>{const v=lum(r,g,b);o[0]=0;o[1]=v*1.2+10;o[2]=v*.35}},
+{id:'waste',n:'Gurun Apokalips',c:'#d98f4a,#5a3519',vig:1,fn:(r,g,b)=>{sat(r,g,b,.6);o[0]=o[0]*1.15+26;o[1]=o[1]*.95+10;o[2]=o[2]*.58}},
+{id:'vapor',n:'Vaporwave',c:'#ff71ce,#01cdfe',fn:(r,g,b)=>{o[0]=r*.8+70;o[1]=g*.55+30;o[2]=b*.9+92}},
+{id:'horror',n:'Horor',c:'#2a3b2d,#050805',vig:1,fn:(r,g,b)=>{sat(r,g,b,.3);o[0]=(o[0]*.7-128)*1.2+110;o[1]=(o[1]*.85-128)*1.2+116;o[2]=(o[2]*.7-128)*1.2+108}},
+{id:'western',n:'Western',c:'#d9a066,#4a2c12',vig:1,fn:(r,g,b)=>{const n=Math.random()*20-10,v=lum(r,g,b);o[0]=(v*1.1+34-128)*1.15+128+n;o[1]=(v*.88+18-128)*1.15+128+n;o[2]=(v*.6+4-128)*1.15+128+n}},
+{id:'scifi',n:'Sci-Fi',c:'#06283d,#4df3ff',fn:(r,g,b)=>{const v=lum(r,g,b);o[0]=v*.4;o[1]=v*.95+20;o[2]=v*1.1+34}},
+{id:'xray',n:'Sinar-X',c:'#0a2540,#9fd8ff',fn:(r,g,b)=>{const v=255-lum(r,g,b);o[0]=v*.6;o[1]=v*.9+10;o[2]=v*1.1+34}},
+{id:'fantasy',n:'Fantasi Magis',c:'#b8e986,#f9d66b',fn:(r,g,b)=>{sat(r,g,b,1.25);o[0]=o[0]*.9+26;o[1]=o[1]*1.05+22;o[2]=o[2]*.85+26}},
+{id:'nv',n:'Night Vision',c:'#0b3d0b,#5cff5c',vig:1,fn:(r,g,b)=>{const v=lum(r,g,b)*1.4+Math.random()*34-17;o[0]=v*.15;o[1]=v;o[2]=v*.2}},
 {id:'neg',n:'Negatif',c:'#222,#eee',fn:(r,g,b)=>{o[0]=255-r;o[1]=255-g;o[2]=255-b}}];
 function applyFx(cv,id){if(id=='normal')return;if(inten>=1)return applyFx0(cv,id);const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;t.getContext('2d').drawImage(cv,0,0);applyFx0(t,id);const c=cv.getContext('2d');c.globalAlpha=inten;c.drawImage(t,0,0);c.globalAlpha=1}
 const FXM=Object.fromEntries(FX.map(f=>[f.id,f]));
@@ -85,6 +102,22 @@ news:{n:'Koran',bg:['#f1ede4','#d8d2c2'],ink:'#222222',deco:'',pat:'stripes'},
 comic:{n:'Komik',bg:['#fff200','#ff4b4b'],ink:'#111111',deco:'💥💭⚡',pat:'dots'},
 cinema:{n:'Cinema',bg:['#0b0b0b','#1c1c1c'],ink:'#ffd54f',deco:'',film:1},
 paper:{n:'Kertas Tua',bg:['#f4ead5','#e2d2b3'],ink:'#5a4632',deco:'✉️📮🕰️'},
+hero:{n:'Superhero',bg:['#e63946','#1d3fbb'],ink:'#ffffff',deco:'🦸💥⭐⚡',pat:'dots'},
+scifi:{n:'Sci-Fi',bg:['#061a2b','#0b3a5c'],ink:'#4df3ff',deco:'🚀👾🤖🛸',pat:'grid'},
+wild:{n:'Western',bg:['#e3c08d','#b07a45'],ink:'#3a1f0a',deco:'🤠🌵🐎⭐',pat:'stripes'},
+horror:{n:'Horor',bg:['#1c1c1c','#2b0a0a'],ink:'#ff4d4d',deco:'🎃🦇👻🕸️'},
+fantasy:{n:'Fantasi',bg:['#d9c2ff','#8fd3a8'],ink:'#3b1d6e',deco:'🧙🐉🏰✨',pat:'stars'},
+anime:{n:'Anime',bg:['#ffd6e8','#bde0ff'],ink:'#d81b60',deco:'🌸⛩️🍜🎌',pat:'dots'},
+arcade:{n:'Arcade',bg:['#16123a','#3a1c71'],ink:'#ffd54f',deco:'🎮👾🕹️🪙',pat:'checks'},
+spy:{n:'Mata-Mata',bg:['#2b2f33','#0f1214'],ink:'#c9d1d6',deco:'🕶️🔍🗝️',pat:'grid'},
+cosmos:{n:'Kosmik',bg:['#2a0e61','#9b2fae'],ink:'#fff0ff',deco:'🌌🪐☄️⭐',pat:'stars'},
+noirdet:{n:'Detektif Noir',bg:['#d9d4c7','#8a8577'],ink:'#111111',deco:'🕵️🔍🎩',pat:'stripes'},
+vapor:{n:'Vaporwave',bg:['#ff71ce','#01cdfe'],ink:'#2b0a4a',deco:'🌴🗿💿🌆',pat:'grid'},
+desert:{n:'Gurun',bg:['#f2c27b','#b5651d'],ink:'#3d1c02',deco:'🏜️🌵🦂☀️'},
+pirate:{n:'Bajak Laut',bg:['#f1e0b0','#c79a5b'],ink:'#2b1608',deco:'🏴‍☠️⚓🦜🗺️'},
+racing:{n:'Balap',bg:['#ffffff','#d9d9d9'],ink:'#c40000',deco:'🏎️🏁🔥',pat:'checks'},
+jungle:{n:'Rimba',bg:['#b6e388','#2e7d32'],ink:'#0b3d0b',deco:'🦁🌴🐒🦜'},
+sports:{n:'Olahraga',bg:['#bde0ff','#4a90e2'],ink:'#0b2e5c',deco:'⚽🏆🥇🏀',pat:'stripes'},
 custom:{n:'Custom',bg:['#ffd9e8','#ffaccb'],ink:'#222222',deco:'✨'}};
 const FONTS={serif:'italic 700 46px Georgia,serif',script:'italic 400 54px "Brush Script MT","Segoe Script",cursive',mono:'700 40px "Courier New",monospace',bold:'900 48px Impact,"Arial Black",sans-serif',sans:'700 44px system-ui,sans-serif'};
 let fmt='auto',cellAR=1.25,scl=1,adj={b:0,c:0,s:0,g:0,v:0,sm:0},ovImg=null,retakeIdx=-1,lang='id',shotFx=[],selP=-1,scope=false,faces=[],acc='none',ui=true,rects=[],gifBlob=null,stickers=[],sel=-1,inten=1,edit=false,stream,facing='user',mirror=true,fx='normal',lay='strip',timer=3,theme='classic',busy=false,shots=[],cache={};
@@ -248,7 +281,7 @@ $('#kio').onclick=async()=>{const on=document.body.classList.toggle('kiosk');try
 $('.stage').onclick=()=>{if(document.body.classList.contains('kiosk')&&$('#err').hidden)$('#shut').click()};
 $('#thm').onclick=()=>{const d=document.documentElement,c=d.dataset.theme,n=c=='dark'?'light':c=='light'?'':'dark';if(n)d.dataset.theme=n;else delete d.dataset.theme;try{localStorage.setItem('pbt',n)}catch(e){}};
 try{const t=localStorage.getItem('pbt');if(t)document.documentElement.dataset.theme=t}catch(e){}
-const EN={'Layout':'Layout','Efek':'Effects','Intensitas efek':'Effect intensity','Penyesuaian':'Adjustments','Efek wajah (AI, dimuat saat dipakai)':'Face effects (AI, loaded on demand)','Format hasil':'Output format','Rasio foto':'Photo ratio','Tema':'Theme','Warna custom':'Custom colors','Stiker':'Stickers','Teks':'Text','Tampilkan tanggal':'Show date','↺ Ulangi':'↺ Retake all','⬇ Simpan / Bagikan':'⬇ Save / Share','🎞️ Buat GIF':'🎞️ Make GIF','⬇ Simpan GIF':'⬇ Save GIF','🎬 Rekam video':'🎬 Record video','⬇ Simpan video':'⬇ Save video','📷 Foto ulang':'📷 Retake photo','🖨️ Cetak':'🖨️ Print','✕ Frame':'✕ Frame','Efek: semua foto':'Effect: all photos','Terang':'Brightness','Kontras':'Contrast','Saturasi':'Saturation','Haluskan kulit':'Smooth skin','Kembali':'Back','Hapus semua':'Clear all','Riwayat (tersimpan di perangkatmu)':'History (stored on your device)','Instan':'Instant','Kamera tidak bisa diakses':'Camera unavailable','Mode kiosk aktif':'Kiosk mode on','Mode kiosk mati':'Kiosk mode off','GIF siap':'GIF ready','Video siap':'Video ready','Membuat GIF…':'Making GIF…','Merekam…':'Recording…','Ketuk foto yang ingin diulang':'Tap the photo to retake'};
+const EN={'Paket genre':'Genre packs','Layout':'Layout','Efek':'Effects','Intensitas efek':'Effect intensity','Penyesuaian':'Adjustments','Efek wajah (AI, dimuat saat dipakai)':'Face effects (AI, loaded on demand)','Format hasil':'Output format','Rasio foto':'Photo ratio','Tema':'Theme','Warna custom':'Custom colors','Stiker':'Stickers','Teks':'Text','Tampilkan tanggal':'Show date','↺ Ulangi':'↺ Retake all','⬇ Simpan / Bagikan':'⬇ Save / Share','🎞️ Buat GIF':'🎞️ Make GIF','⬇ Simpan GIF':'⬇ Save GIF','🎬 Rekam video':'🎬 Record video','⬇ Simpan video':'⬇ Save video','📷 Foto ulang':'📷 Retake photo','🖨️ Cetak':'🖨️ Print','✕ Frame':'✕ Frame','Efek: semua foto':'Effect: all photos','Terang':'Brightness','Kontras':'Contrast','Saturasi':'Saturation','Haluskan kulit':'Smooth skin','Kembali':'Back','Hapus semua':'Clear all','Riwayat (tersimpan di perangkatmu)':'History (stored on your device)','Instan':'Instant','Kamera tidak bisa diakses':'Camera unavailable','Mode kiosk aktif':'Kiosk mode on','Mode kiosk mati':'Kiosk mode off','GIF siap':'GIF ready','Video siap':'Video ready','Membuat GIF…':'Making GIF…','Merekam…':'Recording…','Ketuk foto yang ingin diulang':'Tap the photo to retake'};
 const orig=new Map();function tr(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const s=n.nodeValue.trim();if(!s)continue;if(lang=='en'){if(EN[s]){orig.set(n,n.nodeValue);n.nodeValue=n.nodeValue.replace(s,EN[s])}}else if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}}document.documentElement.lang=lang}
 $('#lng').onclick=()=>{lang=lang=='id'?'en':'id';$('#lng').textContent=lang=='id'?'EN':'ID';tr()};
 document.querySelectorAll('[title]').forEach(b=>b.setAttribute('aria-label',b.title));
@@ -271,3 +304,13 @@ function pat(c,W,H,t,ink){c.save();c.globalAlpha=.13;c.fillStyle=c.strokeStyle=i
  else if(t=='checks')for(let r=0,y=0;y<H;y+=48,r++)for(let x=r%2?0:48;x<W;x+=96)c.fillRect(x,y,48,48);
  else if(t=='stars'){c.font='22px serif';c.textAlign='center';for(let r=0,y=30;y<H;y+=70,r++)for(let x=r%2?30:65;x<W;x+=70)c.fillText('✦',x,y)}
  c.restore()}
+
+/* ===== v7: efek genre & paket ===== */
+const cart=(lv,ed,sk,br)=>(cv,c,w,h)=>{const im=c.getImageData(0,0,w,h),d=im.data,s=new Uint8ClampedArray(w*h),q=255/(lv-1);for(let i=0;i<s.length;i++)s[i]=lum(d[i*4],d[i*4+1],d[i*4+2]);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,j=i*4,v=s[i],e=x>0&&y>0&&x<w-1&&y<h-1?Math.hypot(s[i+1]-s[i-1],s[i+w]-s[i-w]):0;
+  if(e>ed){d[j]=d[j+1]=d[j+2]=10}else for(let k=0;k<3;k++)d[j+k]=Math.round((v+(d[j+k]-v)*sk+br)/q)*q}c.putImageData(im,0,0)};
+Object.assign(SPX,{hr:cart(4,38,1.7,0),an:cart(6,60,1.4,18),
+ ar:(cv,c,w,h)=>{const k=Math.max(8,Math.round(w/48)),t=document.createElement('canvas');t.width=Math.ceil(w/k);t.height=Math.ceil(h/k);const tc=t.getContext('2d');tc.drawImage(cv,0,0,t.width,t.height);const im=tc.getImageData(0,0,t.width,t.height),d=im.data;
+  for(let i=0;i<d.length;i+=4)for(let j=0;j<3;j++)d[i+j]=Math.round(d[i+j]/85)*85;tc.putImageData(im,0,0);c.imageSmoothingEnabled=false;c.drawImage(t,0,0,t.width,t.height,0,0,w,h);c.imageSmoothingEnabled=true}});
+const PK=[['🦸 Superhero','hero','hero'],['🚀 Sci-Fi','scifi','scifi'],['🤠 Western','western','wild'],['🎃 Horor','horror','horror'],['🧙 Fantasi','fantasy','fantasy'],['🌸 Anime','anime','anime'],['🎮 Arcade','arcade','arcade'],['🕶️ Mata-Mata','spy','spy'],['🌌 Kosmik','cosmic','cosmos'],['🕵️ Noir','noir','noirdet'],['🌆 Vaporwave','vapor','vapor'],['🏜️ Gurun','waste','desert']];
+document.querySelectorAll('.pks').forEach(bx=>PK.forEach(([t,f,th])=>{const b=document.createElement('button');b.className='pill';b.textContent=t;b.onclick=()=>{setScope(false);theme=th;$('#thc').sync();setFx(f)};bx.append(b)}));
